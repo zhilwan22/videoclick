@@ -1,0 +1,2 @@
+{ "name": "videoclick", "version": "1.1.0", "private": true,
+  "scripts": { "start": "node server.js", "setup": "node setup.js" }, "engines": { "node": ">=18" } }
