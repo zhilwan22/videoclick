@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ڤیدیۆکلیک</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F1;--ink:#16213A;--mute:#5B6478;--card:#fff;--line:#E4DECF;--sun:#F5B800;--tt:#111;--ig:#D6249F;--yt:#E52D27;--fb:#1877F2;--ok:#1F8A4C;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1626;--ink:#F3EFE4;--mute:#9AA3B8;--card:#18223A;--line:#2A3552;--tt:#F3EFE4}}
+:root[data-theme="dark"]{--bg:#0F1626;--ink:#F3EFE4;--mute:#9AA3B8;--card:#18223A;--line:#2A3552;--tt:#F3EFE4}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 "Noto Naskh Arabic",Tahoma,serif}
+h1,h2,h3,.brand,button,.tab{font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav{max-width:960px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 16px;overflow-x:auto}
+.brand{font-weight:800;font-size:20px;margin-inline-end:auto;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--sun);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;inset:7px 8px 7px 9px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.tab{border:1.5px solid var(--line);background:none;color:var(--ink);padding:6px 14px;border-radius:99px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:960px;margin:auto;padding:0 16px 60px}
+.hero{padding:48px 0 28px}
+h1{font-weight:800;font-size:clamp(34px,7vw,60px);line-height:1.25;margin:0 0 12px}
+.hero p{color:var(--mute);margin:0 0 24px;max-width:560px}
+.box{display:flex;gap:8px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:8px}
+.box input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;padding:8px 10px;direction:ltr;text-align:left}
+.box input:focus{outline:none}
+.go{border:0;background:var(--sun);color:#16213A;font-weight:800;padding:10px 22px;border-radius:10px;cursor:pointer;font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%}
+#msg{min-height:30px;margin:12px 0 0;font-size:15px}
+.res{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:10px}
+.res.on{display:block}
+.res img{width:100%;max-width:320px;border-radius:10px;display:block;margin-bottom:10px}
+.res h3{margin:0 0 4px;font-size:18px}
+.res p{margin:0 0 12px;color:var(--mute);font-size:15px;direction:ltr;text-align:left;word-break:break-all}
+.q{display:flex;gap:8px;flex-wrap:wrap}
+.q button{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:10px;padding:8px 16px;cursor:pointer;font-size:14px}
+.q button:disabled,.go:disabled{opacity:.5;cursor:wait}
+.q button:hover{background:var(--ink);color:var(--bg)}
+section{padding-top:44px}
+h2{font-size:24px;margin:0 0 16px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border-inline-start:4px solid var(--sun);padding:2px 14px}
+.steps li::before{content:counter(s);font:800 22px "Noto Kufi Arabic",sans-serif;display:block}
+.plat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.plat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:5px solid var(--c)}
+.plat b{font-family:"Noto Kufi Arabic",sans-serif;display:block}
+.plat span{color:var(--mute);font-size:15px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 20px}
+@media(max-width:520px){.go{padding:10px 14px}}
+@media(prefers-reduced-motion:no-preference){.res.on{animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><nav aria-label="مینۆی سەرەکی">
+<span class="brand"><i></i>ڤیدیۆکلیک</span>
+<button class="tab" data-p="all" aria-pressed="true">هەموو</button>
+<button class="tab" data-p="tiktok" aria-pressed="false">تیکتۆک</button>
+<button class="tab" data-p="instagram" aria-pressed="false">ئینستاگرام</button>
+<button class="tab" data-p="youtube" aria-pressed="false">یوتوب</button>
+<button class="tab" data-p="facebook" aria-pressed="false">فەیسبووک</button>
+</nav></header>
+<main>
+<div class="hero">
+<h1>ڤیدیۆکەت بە یەک کلیک</h1>
+<p>لینکی ڤیدیۆیەکی تیکتۆک، ئینستاگرام، یوتوب یان فەیسبووک لێرە دابنێ.</p>
+<div class="box">
+<input id="url" type="url" inputmode="url" placeholder="https://..." aria-label="لینکی ڤیدیۆ">
+<button class="go" id="go">دەستپێبکە</button>
+</div>
+<div id="msg" role="status"></div>
+<div class="res" id="res">
+<img id="th" alt="" hidden><h3 id="rt"></h3><p id="ru"></p>
+<div class="q"><button data-q="HD">کوالیتی بەرز</button><button data-q="SD">کوالیتی ئاسایی</button><button data-q="MP3">تەنها دەنگ</button></div>
+</div>
+<div class="chips" id="chips"></div>
+</div>
+<section id="how"><h2>چۆن کار دەکات</h2>
+<ol class="steps"><li>لینکی ڤیدیۆ کۆپی بکە.</li><li>لێرە دایبنێ و دەستپێبکە دابگرە.</li><li>کوالیتی هەڵبژێرە.</li></ol></section>
+<section><h2>پلاتفۆرمەکان</h2><div class="plat" id="plat"></div></section>
+</main>
+<footer>ڤیدیۆکلیک — تەنها ڤیدیۆی تیکتۆک، ئینستاگرام، یوتوب و فەیسبووک</footer>
+<script>
+var API="/api"; 
+var P={
+tiktok:{n:"تیکتۆک",c:"#111",re:/(^|\.)tiktok\.com$/,d:"ڤیدیۆ بێ نیشانەی ئاو"},
+instagram:{n:"ئینستاگرام",c:"#D6249F",re:/(^|\.)instagram\.com$/,d:"ڕیلز و پۆست"},
+youtube:{n:"یوتوب",c:"#E52D27",re:/(^|\.)(youtube\.com|youtu\.be)$/,d:"ڤیدیۆ و شۆرتس"},
+facebook:{n:"فەیسبووک",c:"#1877F2",re:/(^|\.)(facebook\.com|fb\.watch|fb\.com)$/,d:"ڤیدیۆ و ڕیلز"}};
+var cur="all",$=function(i){return document.getElementById(i)};
+function render(){
+ var h="",k;for(k in P){if(cur=="all"||cur==k)h+='<div style="--c:'+P[k].c+'"><b>'+P[k].n+'</b><span>'+P[k].d+'</span></div>'}
+ $("plat").innerHTML=h;
+ $("chips").innerHTML=Object.keys(P).filter(function(k){return cur=="all"||cur==k}).map(function(k){return '<span class="chip"><i class="dot" style="background:'+P[k].c+'"></i>'+P[k].n+'</span>'}).join("");
+}
+function detect(u){var x;try{x=new URL(u)}catch(e){return null}
+ for(var k in P){if(P[k].re.test(x.hostname))return k}return"other"}
+function say(t,bad){var m=$("msg");m.textContent=t;m.style.color=bad?"var(--yt)":"var(--ok)"}
+async function readApi(res){
+ var raw=await res.text();
+ if(!raw.trim()) throw new Error("سێرڤەر وەڵامی بەتاڵی نارد. دڵنیابە backend ـی Render کار دەکات و /api بە دروستی پەیوەستە.");
+ try{return JSON.parse(raw)}catch(e){
+  if(raw.trim().charAt(0)==="<") throw new Error("لەبری وەڵامی API، پەڕەی HTML هاتووە. ڕێکخستنی API/Render هەڵەیە.");
+  throw new Error("وەڵامی سێرڤەر JSON ـی دروست نییە. تکایە log ـی Render بپشکنە.");
+ }
+}
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
+ cur=b.dataset.p;document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",t===b)});
+ $("url").placeholder=cur=="all"?"https://...":"لینکی "+P[cur].n+" ...";render()}});
+$("go").onclick=async function(){
+ var u=$("url").value.trim(),r=$("res");r.classList.remove("on");
+ if(!u){say("تکایە لینکێک دابنێ.",1);return}
+ var k=detect(u);
+ if(!k){say("ئەمە لینکێکی دروست نییە. لینکەکە بە https:// دەست پێبکات.",1);return}
+ if(k=="other"){say("ئەم لینکە پشتگیری ناکرێت. تەنها تیکتۆک، ئینستاگرام، یوتوب و فەیسبووک.",1);return}
+ if(cur!="all"&&cur!=k){say("ئەمە لینکی "+P[k].n+"ە، بەڵام تابی "+P[cur].n+" هەڵبژێردراوە.",1);return}
+ say("خەریکی گەڕانم...");$("go").disabled=true;
+ try{
+  var res=await fetch(API+"/info?url="+encodeURIComponent(u));
+  var d=await readApi(res);
+  if(!res.ok)throw new Error(d.error||"هەڵە");
+  window.vcTitle=d.title||"";$("rt").textContent=d.title||("ڤیدیۆی "+P[k].n);
+  $("ru").textContent=u;
+  var im=$("th");if(d.thumbnail){im.src=d.thumbnail;im.hidden=false}else{im.hidden=true}
+  r.classList.add("on");say("ڤیدیۆکە دۆزرایەوە. کوالیتی هەڵبژێرە.");
+ }catch(e){say(e.message==="Failed to fetch"?"سێرڤەر کار ناکات. سایتەکە لەگەڵ server.js بەکاربهێنە.":e.message,1)}
+ $("go").disabled=false};
+document.querySelector(".q").onclick=async function(e){
+ var b=e.target.closest("button");if(!b||b.disabled)return;
+ var bs=document.querySelectorAll(".q button");bs.forEach(function(x){x.disabled=true});
+ say("ئامادە دەکرێت، تکایە چاوەڕێ بکە (لەوانەیە چەند چرکەیەک بخایەنێت)...");
+ try{
+  var res=await fetch(API+"/prepare?url="+encodeURIComponent($("url").value.trim())+"&q="+b.dataset.q+"&name="+encodeURIComponent(window.vcTitle||""));
+  var d=await readApi(res);if(!res.ok)throw new Error(d.error||"هەڵە");
+  var a=document.createElement("a");a.href=API+"/file/"+d.id;a.download="";document.body.appendChild(a);a.click();a.remove();
+  say("داگرتن دەستی پێکرد.");
+ }catch(err){say(err.message==="Failed to fetch"?"سێرڤەر کار ناکات.":err.message,1)}
+ bs.forEach(function(x){x.disabled=false})};
+$("url").onkeydown=function(e){if(e.key=="Enter")$("go").click()};
+render();
+fetch(API+"/health").then(readApi).then(function(h){if(!h.ytdlp)say("yt-dlp دانەمەزراوە. node setup.js بکە.",1)}).catch(function(){});
+</script>
+</body>
+</html>
